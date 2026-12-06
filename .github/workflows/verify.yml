@@ -1,4 +1,4 @@
-name: Verify Everett installation
+name: Verify tap formulae
 
 on:
   pull_request:
@@ -48,3 +48,43 @@ jobs:
           grep -Fx "revision: $EXPECTED_REVISION" "$RUNNER_TEMP/everett-version.txt"
           grep -Fx "dirty: false" "$RUNNER_TEMP/everett-version.txt"
 
+
+  teresis:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15-intel, ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_ANALYTICS: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+      TERESIS_EXPECTED_VERSION: "0.5.1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Use the preinstalled Linux Homebrew prefix
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          test -x /home/linuxbrew/.linuxbrew/bin/brew
+          test "$(/home/linuxbrew/.linuxbrew/bin/brew --prefix)" = /home/linuxbrew/.linuxbrew
+          echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
+      - name: Audit, install and test the Teresis formula with Homebrew
+        shell: bash
+        run: |
+          ruby -c Formula/teresis.rb
+          brew tap raitoxlol/tap
+          cp Formula/teresis.rb "$(brew --repo raitoxlol/tap)/Formula/teresis.rb"
+          # Newer Homebrew refuses to load formulae from untrusted taps; older ones lack `brew trust`.
+          if brew commands --quiet | grep -qx trust; then brew trust raitoxlol/tap; fi
+          brew style raitoxlol/tap/teresis
+          brew audit --strict --online --formula raitoxlol/tap/teresis
+          brew install --build-from-source raitoxlol/tap/teresis
+          brew test raitoxlol/tap/teresis
+          binary="$(brew --prefix raitoxlol/tap/teresis)/bin/teresis"
+          test "$("$binary" --version)" = "teresis $TERESIS_EXPECTED_VERSION"
+          env -u PYTHONPATH "$binary" serve --help > "$RUNNER_TEMP/teresis-serve-help.txt"
+          grep -q "usage: teresis serve" "$RUNNER_TEMP/teresis-serve-help.txt"
