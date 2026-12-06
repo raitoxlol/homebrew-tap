@@ -1,24 +1,24 @@
 class Teresis < Formula
+  include Language::Python::Virtualenv
+
   desc "Local, zero-dependency long-term memory for AI agents"
   homepage "https://www.raitox.tech/teresis"
-  url "https://github.com/raitoxlol/teresis/archive/refs/tags/v0.1.1.tar.gz"
-  sha256 "0220c6ca7ba1da3375306748e3a76e7c636866eabb59135f230d62d00e47d8a4"
+  url "https://github.com/raitoxlol/teresis/releases/download/v0.5.1/teresis-0.5.1.tar.gz"
+  sha256 "60cbeae135c44f616f97015efd18f8abf9733d55e1dade054730ec2bf9e83afd"
   license "Apache-2.0"
 
-  depends_on "python@3.12"
+  depends_on "python@3.13"
 
   def install
-    libexec.install "src/teresis"
-    (bin/"teresis").write <<~SH
-      #!/bin/bash
-      export PYTHONPATH="#{libexec}${PYTHONPATH:+:$PYTHONPATH}"
-      exec "#{formula_opt_bin("python@3.12")}/python3.12" -m teresis "$@"
-    SH
+    virtualenv_install_with_resources
   end
 
   test do
-    assert_match "teresis #{version}", shell_output("#{bin}/teresis --version")
+    assert_equal "teresis #{version}", shell_output("#{bin}/teresis --version").strip
+
     out = shell_output("#{bin}/teresis stats --db #{testpath}/test.db --json")
     assert_match '"active": 0', out
+
+    assert_match "usage: teresis serve", shell_output("#{bin}/teresis serve --help")
   end
 end
