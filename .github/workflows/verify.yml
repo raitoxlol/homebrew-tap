@@ -60,7 +60,7 @@ jobs:
       HOMEBREW_NO_AUTO_UPDATE: "1"
       HOMEBREW_NO_ANALYTICS: "1"
       HOMEBREW_NO_INSTALL_CLEANUP: "1"
-      TERESIS_EXPECTED_VERSION: "0.5.1"
+      TERESIS_EXPECTED_VERSION: "0.6.1"
     steps:
       - uses: actions/checkout@v7
         with:
@@ -72,6 +72,19 @@ jobs:
           test -x /home/linuxbrew/.linuxbrew/bin/brew
           test "$(/home/linuxbrew/.linuxbrew/bin/brew --prefix)" = /home/linuxbrew/.linuxbrew
           echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
+      - name: Let Homebrew own python@3.13 on Intel macOS runners
+        if: runner.os == 'macOS' && runner.arch == 'X64'
+        shell: bash
+        run: |
+          # macos-15-intel images ship python.org 3.13 at /usr/local/bin,
+          # which blocks `brew link python@3.13` and then breaks
+          # `python3.13 -m pip` during virtualenv_install_with_resources.
+          # `brew install` itself exits 1 when the default link is blocked;
+          # the bottle is still poured, so overwrite the link afterwards.
+          brew install python@3.13 || true
+          test -x "$(brew --prefix python@3.13)/bin/python3.13"
+          brew link --overwrite --force python@3.13
+          "$(brew --prefix python@3.13)/bin/python3.13" -c "import pip, ensurepip; print('pip ok')"
       - name: Audit, install and test the Teresis formula with Homebrew
         shell: bash
         run: |
