@@ -1,28 +1,28 @@
 class Everett < Formula
-  desc "Layer above every coding-agent session on your machine"
+  desc "Let your agents talk to each other across sessions and machines"
   homepage "https://github.com/raitoxlol/everett"
-  version "2.6.1"
+  version "2.7.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/raitoxlol/everett/releases/download/v2.6.1/everett-aarch64-apple-darwin.tar.gz"
-      sha256 "df79118c3eaafb03baaee2e6dcff31e13dbe1b71a1c434816d4b35997e36841e"
+      url "https://github.com/raitoxlol/everett/releases/download/v2.7.0/everett-aarch64-apple-darwin.tar.gz"
+      sha256 "7c71df4cf449cdb5a6fee6811b0f8bcde91b99f2e4f91019941ab8536897bbef"
     end
     on_intel do
-      url "https://github.com/raitoxlol/everett/releases/download/v2.6.1/everett-x86_64-apple-darwin.tar.gz"
-      sha256 "927a8fbc93709fde51aa0e953e51251f28faf1cff9ddaff262c05dccd07108f2"
+      url "https://github.com/raitoxlol/everett/releases/download/v2.7.0/everett-x86_64-apple-darwin.tar.gz"
+      sha256 "62bc6f486aadb49993d6f2bcce57cf623e5e819cfdfda3d438da6e2bc727475f"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/raitoxlol/everett/releases/download/v2.6.1/everett-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "9bf922810c35ea52332b212e69927afd24cc27404f76104c29fae1348e2159d9"
+      url "https://github.com/raitoxlol/everett/releases/download/v2.7.0/everett-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "06a48fd05a30a3d1856e9c3cc1a25f1baa653706b9ce100c0f68b7b0649997b4"
     end
     on_intel do
-      url "https://github.com/raitoxlol/everett/releases/download/v2.6.1/everett-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "a79f09626af206cf560015c25e11bac537c5ca5a99b6c06b743192ff74a26fb7"
+      url "https://github.com/raitoxlol/everett/releases/download/v2.7.0/everett-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "3447fa4c1c6f5360dda06fcca47390bcca0b95dffe7a9291a2f673f2540699ce"
     end
   end
 
