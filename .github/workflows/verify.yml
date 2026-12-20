@@ -21,8 +21,8 @@ jobs:
       HOMEBREW_NO_AUTO_UPDATE: "1"
       HOMEBREW_NO_ANALYTICS: "1"
       HOMEBREW_NO_INSTALL_CLEANUP: "1"
-      EXPECTED_VERSION: "2.8.0"
-      EXPECTED_REVISION: "0ca2c618c98509c8b5e0da98965fea50fd76224f"
+      EXPECTED_VERSION: "2.9.0"
+      EXPECTED_REVISION: "408a3c22957d243b222feeaf2daa1a56f71869d8"
     steps:
       - uses: actions/checkout@v7
         with:
