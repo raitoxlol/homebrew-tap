@@ -3,8 +3,8 @@ class Teresis < Formula
 
   desc "Local, zero-dependency long-term memory for AI agents"
   homepage "https://www.raitox.tech/teresis"
-  url "https://files.pythonhosted.org/packages/a7/a3/6166470e46cefab3a262f65189487fb4230eaa130f1af9eee98862670021/teresis-0.8.5.tar.gz"
-  sha256 "7496820ec525bb6e09c05458f4a1955bb4d9a631c194588ae4e416dfc8e5ecbe"
+  url "https://files.pythonhosted.org/packages/c6/e7/ffc887cab7e9c67280d4623368268b0cbc80d5482ac088b8daf07c1c0e00/teresis-0.9.0.tar.gz"
+  sha256 "af3c7b84045319926012f50e5227caa6efd3d6d65f892539ab52d87a57f1a12a"
   license "Apache-2.0"
 
   depends_on "python@3.13"
